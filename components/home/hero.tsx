@@ -12,10 +12,9 @@ import { getIconComponent } from "@/lib/icons";
 import { StarHeader } from "@/components/shared/star-header";
 
 const displayedSkills = [
-  "Software Engineer",
-  "Full Stack Developer",
-  "Blockchain Builder",
-  "Systems Thinker",
+  "Aspiring Software Developer",
+  "Data Science Enthusiast",
+  "Problem Solver",
 ];
 
 export function Hero() {
@@ -36,7 +35,7 @@ export function Hero() {
 
   return (
     <StarHeader>
-      <section className="relative flex min-h-[calc(100vh-4rem)] items-center py-12">
+      <section id="home" className="relative flex min-h-[calc(100vh-4rem)] scroll-mt-28 items-center py-12">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
             <motion.div className="flex flex-col justify-center space-y-4" style={{ y: y1 }}>
@@ -47,7 +46,7 @@ export function Hero() {
                   transition={{ duration: 0.5 }}
                 >
                   <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                    Hi, I&apos;m Achyut Katiyar
+                    Hi, I&apos;m Sukhpreet Kaur
                   </h1>
                 </motion.div>
                 <motion.div
@@ -75,10 +74,9 @@ export function Hero() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="max-w-[600px] text-muted-foreground md:text-xl"
+                  className="max-w-150 text-muted-foreground md:text-xl"
                 >
-                  Software engineer building full-stack applications and decentralized systems. MS
-                  Computer Science at Northeastern University. Co-Chair of MIT Bitcoin Expo.
+                   Building real-world projects and continuously enhancing skills in programming, data analysis, and modern technologies to deliver impactful solutions.
                 </motion.p>
               </div>
 
@@ -91,14 +89,14 @@ export function Hero() {
               >
                 <Button asChild size="lg" className="group">
                   <Link href="/#projects">
-                    View My Work
+                    Projects
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
                   <a
                     href="/resume.pdf"
-                    download="Achyut_Katiyar_Resume.pdf"
+                    download="Sukhpreet_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -150,8 +148,8 @@ export function Hero() {
             >
               <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-full">
                 <Image
-                  src="/images/profile.webp"
-                  alt="Achyut Katiyar"
+                  src="/images/image.png"
+                  alt="Sukhpreet Kaur"
                   fill
                   className="object-cover"
                   priority

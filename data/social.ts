@@ -9,25 +9,25 @@ export const socialLinks: SocialLink[] = [
   {
     id: "github",
     name: "GitHub",
-    url: "https://github.com/achyut21",
+    url: "https://github.com/Sukhpreet2572/",
     icon: "github",
   },
   {
     id: "linkedin",
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/achyutkatiyar2103/",
+    url: "https://www.linkedin.com/in/sukhpreet-kaur25/",
     icon: "linkedin",
   },
   {
     id: "email",
     name: "Email",
-    url: "mailto:achyutkatiyar21@gmail.com",
+    url: "mailto:sukhgill2572@gmail.com",
     icon: "mail",
   },
   {
     id: "phone",
     name: "Phone",
-    url: "tel:+18575766733",
+    url: "tel:6283090575",
     icon: "phone",
   },
 ];

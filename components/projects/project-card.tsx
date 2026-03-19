@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Github, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,6 +33,11 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         </div>
       )}
       <CardHeader>
+        {project.duration && (
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            {project.duration}
+          </p>
+        )}
         <CardTitle>{project.title}</CardTitle>
         <CardDescription>{project.description}</CardDescription>
       </CardHeader>
@@ -58,29 +62,19 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         </ul>
       </CardContent>
       <CardFooter className="flex gap-2">
-        <Button asChild variant="default" size="sm">
-          <Link href={`/projects/${project.id}`}>
-            View Details
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
-        </Button>
-        <div className="flex-1"></div>
         {project.github && (
-          <Button asChild variant="ghost" size="icon">
-            <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <Github className="h-4 w-4" />
+          <Button asChild variant="default" size="sm">
+            <a href={project.github} target="_blank" rel="noopener noreferrer">
+              <Github className="mr-2 h-4 w-4" />
+              GitHub
             </a>
           </Button>
         )}
         {project.liveUrl && (
-          <Button asChild variant="ghost" size="icon">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Live Demo"
-            >
-              <ExternalLink className="h-4 w-4" />
+          <Button asChild variant="outline" size="sm">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              <ExternalLink className="mr-2 h-4 w-4" />
+              Live Demo
             </a>
           </Button>
         )}

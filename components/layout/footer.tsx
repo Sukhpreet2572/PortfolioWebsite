@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Copyright, ExternalLink, Heart } from "lucide-react";
+import { Copyright, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { socialLinks } from "@/data/social";
 import { getIconComponent } from "@/lib/icons";
@@ -21,10 +21,9 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* About Section */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold">Achyut Katiyar</h3>
+            <h3 className="text-lg font-bold">Sukhpreet Kaur</h3>
             <p className="max-w-xs text-sm text-muted-foreground">
-              Software Engineer based in Boston. MS Computer Science at Northeastern. Building
-              full-stack applications and decentralized systems.
+              Passionate about learning new technologies, exploring data-driven insights, and using technology as a tool to create positive impact.
             </p>
           </div>
 
@@ -34,7 +33,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/about"
+                  href="/#about"
                   className="text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   About Me
@@ -42,7 +41,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/projects"
+                  href="/#projects"
                   className="text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   Projects
@@ -50,21 +49,27 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/blog"
+                  href="/#education"
                   className="text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
-                  Blog
+                  Education
                 </Link>
               </li>
               <li>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
+                <Link
+                  href="/resume"
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
-                  Resume <ExternalLink className="h-3 w-3" />
-                </a>
+                  Resume
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#contact"
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  Contact
+                </Link>
               </li>
             </ul>
           </div>
@@ -125,7 +130,7 @@ export function Footer() {
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div className="flex items-center text-sm text-muted-foreground">
               <Copyright className="mr-1 h-3.5 w-3.5" />
-              <span>{new Date().getFullYear()} Achyut Katiyar. All rights reserved.</span>
+              <span>{new Date().getFullYear()} Sukhpreet Kaur. All rights reserved.</span>
             </div>
             <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
               <span>Built with</span>

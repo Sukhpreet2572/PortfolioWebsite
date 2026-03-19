@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -65,15 +65,21 @@ const notScrolledBgClass =
 
 // ─── Mobile dropdown menu ────────────────────────────────────────────────────
 
+interface MobileMenuProps {
+  readonly isOpen: boolean;
+  readonly onClose: () => void;
+  readonly activeSection: string;
+  readonly onNavigate: (item: (typeof navItems)[number]) => void;
+  readonly toggleButtonRef: React.RefObject<HTMLButtonElement | null>;
+}
+
 function MobileMenu({
   isOpen,
   onClose,
+  activeSection,
+  onNavigate,
   toggleButtonRef,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  toggleButtonRef: React.RefObject<HTMLButtonElement | null>;
-}) {
+}: MobileMenuProps) {
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -121,17 +127,22 @@ function MobileMenu({
             initial="closed"
             animate="open"
             exit="closed"
-            className="fixed top-[5rem] right-4 left-4 z-50 md:hidden"
+            className="fixed top-20 right-4 left-4 z-50 md:hidden"
           >
             <div className="overflow-hidden rounded-2xl border-[0.5px] border-white/20 bg-background/95 shadow-2xl shadow-black/50 backdrop-blur-xl dark:border-white/10">
               <nav aria-label="Mobile navigation" className="p-3">
                 {navItems.map((item) => {
-                  const isActive = pathname === item.href;
+                  const isActive =
+                    pathname === "/" && item.sectionId ? activeSection === item.sectionId : false;
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={onClose}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onNavigate(item);
+                        onClose();
+                      }}
                       className={cn(
                         "block rounded-xl px-4 py-3 text-[15px] font-medium transition-colors",
                         isActive
@@ -143,20 +154,6 @@ function MobileMenu({
                     </Link>
                   );
                 })}
-
-                {/* Resume download button */}
-                <div className="mt-2 border-t border-border/30 pt-2">
-                  <a
-                    href="/resume.pdf"
-                    download="Achyut_Katiyar_Resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={onClose}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                  >
-                    Resume
-                  </a>
-                </div>
               </nav>
             </div>
           </motion.div>
@@ -170,18 +167,104 @@ function MobileMenu({
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const pathname = usePathname();
+  const router = useRouter();
 
-  const lastScrollYRef = useRef(0);
   const rafRef = useRef<number>(0);
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
+
+  const navigateToSection = useCallback(
+    (sectionId: string) => {
+      if (pathname !== "/") {
+        router.push(`/#${sectionId}`);
+        return;
+      }
+
+      const sectionEl = document.getElementById(sectionId);
+      if (!sectionEl) {
+        return;
+      }
+
+      setActiveSection(sectionId);
+      globalThis.history.pushState(null, "", `/#${sectionId}`);
+      sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    },
+    [pathname, router]
+  );
+
+  const handleNavClick = useCallback(
+    (item: (typeof navItems)[number]) => {
+      if (item.sectionId) {
+        navigateToSection(item.sectionId);
+        return;
+      }
+
+      router.push(item.href);
+    },
+    [navigateToSection, router]
+  );
 
   // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveSection("");
+      return;
+    }
+
+    const sectionIds = navItems
+      .map((item) => item.sectionId)
+      .filter((id): id is string => Boolean(id));
+
+    const syncWithHash = () => {
+      const hash = globalThis.location.hash.replace("#", "");
+      if (hash && sectionIds.includes(hash)) {
+        setActiveSection(hash);
+        return;
+      }
+
+      if (globalThis.scrollY < 120) {
+        setActiveSection("home");
+      }
+    };
+
+    syncWithHash();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntries = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibleEntries[0]) {
+          setActiveSection(visibleEntries[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-35% 0px -50% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    sectionIds.forEach((id) => {
+      const sectionEl = document.getElementById(id);
+      if (sectionEl) {
+        observer.observe(sectionEl);
+      }
+    });
+
+    globalThis.addEventListener("hashchange", syncWithHash);
+
+    return () => {
+      globalThis.removeEventListener("hashchange", syncWithHash);
+      observer.disconnect();
+    };
   }, [pathname]);
 
   const handleScroll = useCallback(() => {
@@ -190,34 +273,21 @@ export function Navbar() {
     }
 
     rafRef.current = requestAnimationFrame(() => {
-      const currentScrollY = window.scrollY;
-      const lastY = lastScrollYRef.current;
-
-      const shouldHide = currentScrollY > lastY && currentScrollY > 100;
-      const shouldBeScrolled = currentScrollY > 20;
-
-      setIsVisible((prev) => {
-        const next = !shouldHide;
-        return prev === next ? prev : next;
-      });
-
+      const shouldBeScrolled = globalThis.scrollY > 20;
       setIsScrolled((prev) => {
         return prev === shouldBeScrolled ? prev : shouldBeScrolled;
       });
-
-      lastScrollYRef.current = currentScrollY;
     });
   }, []);
 
   useEffect(() => {
-    lastScrollYRef.current = window.scrollY;
-    setIsScrolled(window.scrollY > 20);
+    setIsScrolled(globalThis.scrollY > 20);
     setIsMounted(true);
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    globalThis.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      globalThis.removeEventListener("scroll", handleScroll);
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }
@@ -232,7 +302,7 @@ export function Navbar() {
       </div>
 
       <AnimatePresence>
-        {isVisible && isMounted && (
+        {isMounted && (
           <motion.header
             variants={navbarVariants}
             initial="hidden"
@@ -246,9 +316,9 @@ export function Navbar() {
             <ThreeDCard className="w-full">
               <div className="flex items-center justify-between">
                 {/* Logo */}
-                <div className="w-[160px]">
+                <div className="flex-none">
                   <Link
-                    href="/"
+                    href="/#home"
                     className="font-display text-xl font-bold transition-colors hover:text-primary"
                   >
                     <motion.span
@@ -256,13 +326,13 @@ export function Navbar() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5 }}
                     >
-                      Achyut Katiyar
+                      Sukhpreet Kaur
                     </motion.span>
                   </Link>
                 </div>
 
                 {/* Desktop Navigation */}
-                <div className="hidden flex-1 justify-center md:flex">
+                <div className="hidden flex-1 justify-end pr-6 md:flex">
                   <nav aria-label="Main navigation" className="flex items-center gap-1">
                     {navItems.map((item, i) => (
                       <motion.div
@@ -276,9 +346,13 @@ export function Navbar() {
                       >
                         <Link
                           href={item.href}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            handleNavClick(item);
+                          }}
                           className={cn(
                             "variable-font rounded-md px-4 py-2 text-sm font-medium transition-all hover:bg-muted/50 hover:text-primary",
-                            pathname === item.href
+                            pathname === "/" && item.sectionId && activeSection === item.sectionId
                               ? "font-variation-settings: 'wght' 600 bg-muted/60 text-primary"
                               : "text-muted-foreground"
                           )}
@@ -291,7 +365,7 @@ export function Navbar() {
                 </div>
 
                 {/* Right side — theme toggle + mobile hamburger */}
-                <div className="flex w-[160px] items-center justify-end gap-2">
+                <div className="flex flex-none items-center justify-end gap-2">
                   <motion.div
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -322,6 +396,8 @@ export function Navbar() {
       <MobileMenu
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
+        activeSection={activeSection}
+        onNavigate={handleNavClick}
         toggleButtonRef={mobileMenuToggleRef}
       />
     </>

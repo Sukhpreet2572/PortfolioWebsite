@@ -9,10 +9,11 @@ import {
   ArrowRight,
   Home,
   User,
-  Briefcase,
   Code,
-  BookOpen,
   Mail,
+  FileText,
+  GraduationCap,
+  Wrench,
   Github,
   Linkedin,
   Phone,
@@ -25,17 +26,19 @@ import { navItems } from "@/data/navigation";
 // Get icon for navigation items
 const getNavIcon = (href: string) => {
   switch (href) {
-    case "/":
+    case "/#home":
       return <Home className="mr-2 h-4 w-4" />;
-    case "/about":
+    case "/#about":
       return <User className="mr-2 h-4 w-4" />;
-    case "/experience":
-      return <Briefcase className="mr-2 h-4 w-4" />;
-    case "/projects":
+    case "/#skills":
+      return <Wrench className="mr-2 h-4 w-4" />;
+    case "/#projects":
       return <Code className="mr-2 h-4 w-4" />;
-    case "/blog":
-      return <BookOpen className="mr-2 h-4 w-4" />;
-    case "/contact":
+    case "/#education":
+      return <GraduationCap className="mr-2 h-4 w-4" />;
+    case "/resume":
+      return <FileText className="mr-2 h-4 w-4" />;
+    case "/#contact":
       return <Mail className="mr-2 h-4 w-4" />;
     default:
       return <ArrowRight className="mr-2 h-4 w-4" />;

@@ -2,41 +2,43 @@ import type { Metadata } from "next";
 import { ClientLayout } from "./client-layout";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Achyut Katiyar | Software Engineer",
+  title: "Sukhpreet Kaur | Portfolio",
   description:
-    "Software Engineer building full-stack applications and decentralized systems. MS Computer Science at Northeastern University. Co-Chair of MIT Bitcoin Expo.",
-  metadataBase: new URL("https://achyutkatiyar.com"),
+    "Aspiring software developer building practical projects in full-stack development, machine learning, and problem solving.",
+  metadataBase: new URL(siteUrl),
 
   // Basic metadata
-  applicationName: "Achyut Katiyar Portfolio",
-  authors: [{ name: "Achyut Katiyar" }],
+  applicationName: "Sukhpreet Kaur Portfolio",
+  authors: [{ name: "Sukhpreet Kaur" }],
   keywords: [
-    "Software Engineer",
+    "Sukhpreet Kaur",
+    "Portfolio",
     "Full Stack Developer",
-    "Blockchain",
-    "Web3",
+    "Machine Learning",
+    "Data Science",
     "Next.js",
     "React",
     "TypeScript",
-    "Northeastern University",
-    "MIT Bitcoin Expo",
+    "Python",
   ],
 
   openGraph: {
     type: "website",
-    url: "https://achyutkatiyar.com",
-    title: "Achyut Katiyar | Software Engineer",
+    url: siteUrl,
+    title: "Sukhpreet Kaur | Portfolio",
     description:
-      "Software Engineer building full-stack applications and decentralized systems. MS CS at Northeastern. Co-Chair of MIT Bitcoin Expo.",
-    siteName: "Achyut Katiyar",
+      "Aspiring software developer building practical projects in full-stack development, machine learning, and problem solving.",
+    siteName: "Sukhpreet Kaur",
     locale: "en_US",
     images: [
       {
         url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Achyut Katiyar - Portfolio",
+        alt: "Sukhpreet Kaur - Portfolio",
       },
     ],
   },
@@ -47,10 +49,10 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: "https://achyutkatiyar.com",
+    canonical: siteUrl,
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { readonly children: React.ReactNode }) {
   return <ClientLayout>{children}</ClientLayout>;
 }

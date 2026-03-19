@@ -133,9 +133,9 @@ export function ContactForm() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel className="text-foreground/90 font-medium">Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} />
+                      <Input placeholder="John Doe" className="bg-white/20 dark:bg-white/10 border-white/30 dark:border-white/20 focus-visible:ring-primary/50 text-foreground/90 placeholder:text-foreground/50" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -146,9 +146,9 @@ export function ContactForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel className="text-foreground/90 font-medium">Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="john@example.com" {...field} />
+                      <Input placeholder="john@example.com" className="bg-white/20 dark:bg-white/10 border-white/30 dark:border-white/20 focus-visible:ring-primary/50 text-foreground/90 placeholder:text-foreground/50" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -159,9 +159,9 @@ export function ContactForm() {
                 name="subject"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Subject</FormLabel>
+                    <FormLabel className="text-foreground/90 font-medium">Subject</FormLabel>
                     <FormControl>
-                      <Input placeholder="Project Inquiry" {...field} />
+                      <Input placeholder="Project Inquiry" className="bg-white/20 dark:bg-white/10 border-white/30 dark:border-white/20 focus-visible:ring-primary/50 text-foreground/90 placeholder:text-foreground/50" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -172,11 +172,11 @@ export function ContactForm() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Message</FormLabel>
+                    <FormLabel className="text-foreground/90 font-medium">Message</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="I'd like to discuss a project opportunity..."
-                        className="min-h-32 resize-none"
+                        className="min-h-32 resize-none bg-white/20 dark:bg-white/10 border-white/30 dark:border-white/20 focus-visible:ring-primary/50 text-foreground/90 placeholder:text-foreground/50"
                         {...field}
                       />
                     </FormControl>
@@ -184,7 +184,7 @@ export function ContactForm() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isSubmitting} className="w-full">
+              <Button type="submit" disabled={isSubmitting} className="w-full bg-primary/80 hover:bg-primary/90 text-primary-foreground backdrop-blur-md border border-white/20">
                 {isSubmitting ? (
                   <motion.div
                     initial={{ opacity: 0 }}

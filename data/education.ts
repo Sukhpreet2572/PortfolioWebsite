@@ -3,28 +3,45 @@ export interface Education {
   degree: string;
   institution: string;
   location: string;
-  startDate: string;
-  endDate: string;
+  dateRange: string;
   gpa?: string;
-  description?: string;
+  percentage?: string;
+  badgeColor: string;
+  dotColor: string;
 }
 
 export const education: Education[] = [
   {
-    id: "northeastern",
-    degree: "Master's in Computer Science",
-    institution: "Northeastern University",
-    location: "Boston, Massachusetts, USA",
-    startDate: "January 2025",
-    endDate: "May 2027",
+    id: "lpu",
+    degree: "Bachelor of Technology - CSE",
+    institution: "Lovely Professional University",
+    location: "Phagwara, Punjab",
+    dateRange: "Apr'23 - Present",
+    gpa: "8.45",
+    badgeColor:
+      "bg-purple-100 border-purple-300 text-purple-900 dark:bg-purple-900/50 dark:border-purple-700 dark:text-purple-200",
+    dotColor: "bg-purple-400 dark:bg-purple-500",
   },
   {
-    id: "srm",
-    degree: "Bachelor of Science in Computer Science",
-    institution: "SRM University - AP",
-    location: "Vijayawada, India",
-    startDate: "October 2020",
-    endDate: "May 2024",
-    gpa: "8.3/10.00",
+    id: "sghps-inter",
+    degree: "Intermediate",
+    institution: "Sri Guru Harkrishan Sr. Sec. Public School",
+    location: "Amritsar, Punjab",
+    dateRange: "Apr'22 - May'23",
+    percentage: "92.4",
+    badgeColor:
+      "bg-purple-100 border-purple-300 text-purple-900 dark:bg-purple-900/50 dark:border-purple-700 dark:text-purple-200",
+    dotColor: "bg-violet-400 dark:bg-violet-500",
+  },
+  {
+    id: "sghps-matric",
+    degree: "Matriculation",
+    institution: "Sri Guru Harkrishan Sr. Sec. Public School",
+    location: "Amritsar, Punjab",
+    dateRange: "Apr'20 - May'21",
+    percentage: "97.9",
+    badgeColor:
+      "bg-purple-100 border-purple-300 text-purple-900 dark:bg-purple-900/50 dark:border-purple-700 dark:text-purple-200",
+    dotColor: "bg-indigo-400 dark:bg-indigo-500",
   },
 ];

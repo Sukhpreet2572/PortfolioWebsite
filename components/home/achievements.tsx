@@ -38,10 +38,10 @@ export function Achievements() {
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-            Achievements
+            Extra Curricular
           </h2>
-          <p className="mx-auto mt-4 max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            Recognition and milestones from my technical journey
+          <p className="mx-auto mt-4 max-w-175 text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+            Activities and milestones beyond core academics
           </p>
         </motion.div>
 
