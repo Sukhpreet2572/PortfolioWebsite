@@ -20,7 +20,7 @@ const techStack = [
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="scroll-mt-28 bg-linear-to-b from-slate-950 to-slate-900 text-slate-50 py-12 md:py-24">
+    <section id="experience" className="scroll-mt-28 text-slate-50 py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

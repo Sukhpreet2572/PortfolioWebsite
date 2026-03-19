@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-28 bg-gradient-to-b from-slate-950 to-slate-900 text-slate-50 py-12 md:py-24">
+    <section id="about" className="scroll-mt-28 text-slate-50 py-12 md:py-24">
       <div className="container mx-auto max-w-6xl px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

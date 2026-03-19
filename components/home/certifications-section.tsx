@@ -121,7 +121,7 @@ export function CertificationsSection() {
   });
 
   return (
-    <section id="certifications" className="relative bg-gradient-to-b from-slate-950 to-slate-900 text-slate-50 py-24">
+    <section id="certifications" className="relative text-slate-50 py-24">
       <SectionHeader 
         title="Certifications" 
         subtitle="Professional credentials and learning achievements." 

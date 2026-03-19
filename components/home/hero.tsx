@@ -9,7 +9,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { socialLinks } from "@/data/social";
 import { getIconComponent } from "@/lib/icons";
-import { StarHeader } from "@/components/shared/star-header";
 
 const displayedSkills = [
   "Aspiring Software Developer",
@@ -34,8 +33,7 @@ export function Hero() {
   }, []);
 
   return (
-    <StarHeader>
-      <section id="home" className="relative flex min-h-[calc(100vh-4rem)] scroll-mt-28 items-center py-12">
+    <section id="home" className="relative flex min-h-[calc(100vh-4rem)] scroll-mt-28 items-center py-12">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
             <motion.div className="flex flex-col justify-center space-y-4" style={{ y: y1 }}>
@@ -160,6 +158,5 @@ export function Hero() {
           </div>
         </div>
       </section>
-    </StarHeader>
   );
 }

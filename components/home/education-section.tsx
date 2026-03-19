@@ -7,7 +7,7 @@ import { SectionHeader } from "@/components/shared/section-header";
 
 export function EducationSection() {
   return (
-    <section id="education" className="scroll-mt-28 bg-linear-to-b from-slate-950 to-slate-900 text-slate-50 py-12 md:py-24">
+    <section id="education" className="scroll-mt-28 text-slate-50 py-12 md:py-24">
       <div className="container mx-auto max-w-5xl px-4 md:px-6">
         <SectionHeader
           title="Education"

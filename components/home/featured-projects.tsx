@@ -6,7 +6,7 @@ import { ProjectCard } from "@/components/projects/project-card";
 
 export function FeaturedProjects() {
   return (
-    <section id="projects" className="scroll-mt-28 bg-gradient-to-b from-slate-950 to-slate-900 text-slate-50 py-12 md:py-24">
+    <section id="projects" className="scroll-mt-28 text-slate-50 py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <motion.div

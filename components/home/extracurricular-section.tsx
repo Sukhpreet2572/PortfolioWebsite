@@ -11,7 +11,7 @@ export function ExtracurricularSection() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section id="extracurricular" className="relative scroll-mt-28 bg-linear-to-b from-slate-950 to-slate-900 text-slate-50 py-24">
+    <section id="extracurricular" className="relative scroll-mt-28 text-slate-50 py-24">
       <SectionHeader 
         title="Extracurricular" 
         subtitle="Activities, hackathons, and beyond the classroom." 
