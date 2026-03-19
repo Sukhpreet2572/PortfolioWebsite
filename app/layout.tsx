@@ -2,7 +2,26 @@ import type { Metadata } from "next";
 import { ClientLayout } from "./client-layout";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+function normalizeSiteUrl(rawValue?: string): string {
+  const fallback = "http://localhost:3000";
+
+  if (!rawValue) {
+    return fallback;
+  }
+
+  const trimmedValue = rawValue.trim();
+  const withProtocol = /^https?:\/\//i.test(trimmedValue)
+    ? trimmedValue
+    : `https://${trimmedValue}`;
+
+  try {
+    return new URL(withProtocol).toString();
+  } catch {
+    return fallback;
+  }
+}
+
+const siteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const metadata: Metadata = {
   title: "Sukhpreet Kaur | Portfolio",
