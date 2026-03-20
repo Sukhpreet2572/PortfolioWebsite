@@ -28,7 +28,7 @@ export const certifications: Certification[] = [
     description:
       "Showcasing expertise in fundamental and advanced machine learning algorithms, model evaluation, and practical implementations.",
     link: "https://drive.google.com/file/d/1y7RsIXKnH2d-cRLOWrA7AWbcdRwnLkEv/view?usp=sharing",
-    image: "/certifications/ml.png",
+    image: "/certifications/ML.png",
     bgColor: "#4c1d95", // Violet
     textColor: "#e0e7ff",
   },
