@@ -33,17 +33,23 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative flex min-h-[calc(100vh-4rem)] scroll-mt-28 items-center py-12">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-            <motion.div className="flex flex-col justify-center space-y-4" style={{ y: y1 }}>
-              <div className="space-y-2">
+    <section
+      id="home"
+      className="relative flex min-h-[calc(100vh-4rem)] scroll-mt-28 items-center py-10 md:py-14"
+    >
+      <div className="container mx-auto max-w-6xl px-4 md:px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(300px,0.95fr)] lg:gap-14 xl:gap-20">
+          <motion.div
+            className="mx-auto flex w-full max-w-2xl flex-col justify-center space-y-5 text-center lg:mx-0 lg:text-left"
+            style={{ y: y1 }}
+          >
+              <div className="space-y-3">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
                 >
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+                  <h1 className="text-4xl font-bold tracking-tight sm:text-5xl xl:text-6xl/none">
                     Hi, I&apos;m Sukhpreet Kaur
                   </h1>
                 </motion.div>
@@ -51,7 +57,7 @@ export function Hero() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  className="h-12"
+                  className="h-14"
                 >
                   <div className="relative flex h-full items-center overflow-hidden">
                     {displayedSkills.map((skill, index) => (
@@ -72,7 +78,7 @@ export function Hero() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="max-w-150 text-muted-foreground md:text-xl"
+                  className="mx-auto max-w-xl leading-relaxed text-foreground/80 md:text-lg md:leading-8 lg:mx-0 lg:text-xl"
                 >
                    Building real-world projects and continuously enhancing skills in programming, data analysis, and modern technologies to deliver impactful solutions.
                 </motion.p>
@@ -83,15 +89,24 @@ export function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
-                className="flex flex-wrap gap-3"
+                className="flex flex-wrap justify-center gap-3 lg:justify-start"
               >
-                <Button asChild size="lg" className="group">
+                <Button
+                  asChild
+                  size="lg"
+                  className="group hover:scale-105 hover:shadow-[0_0_36px_-14px_rgba(167,139,250,0.95)]"
+                >
                   <Link href="/#projects">
-                    Projects
+                    View My Work
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
-                <Button variant="outline" size="lg" asChild>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  asChild
+                  className="hover:scale-105 hover:shadow-[0_0_30px_-16px_rgba(167,139,250,0.9)]"
+                >
                   <a
                     href="/resume.pdf"
                     download="Sukhpreet_Resume.pdf"
@@ -99,7 +114,7 @@ export function Hero() {
                     rel="noopener noreferrer"
                   >
                     <Download className="mr-2 h-4 w-4" />
-                    Resume
+                    Download Resume
                   </a>
                 </Button>
               </motion.div>
@@ -109,7 +124,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
-                className="flex gap-3 pt-2"
+                className="flex justify-center gap-3 pt-2 lg:justify-start"
               >
                 {socialLinks.map((social) => (
                   <motion.div
@@ -138,25 +153,34 @@ export function Hero() {
             </motion.div>
 
             <motion.div
-              className="flex items-center justify-center"
+              className="mx-auto flex w-full max-w-xs items-center justify-center md:max-w-sm lg:mx-0 lg:max-w-md"
               style={{ y: y2 }}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-full">
-                <Image
-                  src="/images/image.png"
-                  alt="Sukhpreet Kaur"
-                  fill
-                  className="object-cover"
-                  priority
-                  sizes="(max-width: 768px) 100vw, 400px"
-                />
-              </div>
-            </motion.div>
-          </div>
+              <motion.div
+                className="relative aspect-square w-full max-w-sm -translate-y-2"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4.5, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+              >
+                <div className="absolute inset-4 rounded-full bg-primary/25 blur-3xl" />
+                <div className="absolute -inset-2 rounded-full bg-linear-to-br from-primary/30 via-indigo-400/25 to-transparent blur-xl" />
+                <div className="absolute inset-0 rounded-full border border-primary/35 bg-muted/30 shadow-[0_0_100px_-20px_rgba(167,139,250,0.95)]" />
+                <div className="absolute inset-2 overflow-hidden rounded-full shadow-[0_30px_60px_-35px_rgba(0,0,0,0.85)]">
+                  <Image
+                    src="/images/image.png"
+                    alt="Sukhpreet Kaur"
+                    fill
+                    className="rounded-full object-cover object-[center_32%]"
+                    priority
+                    sizes="(max-width: 768px) 64vw, (max-width: 1200px) 32vw, 420px"
+                  />
+                </div>
+              </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </div>
+    </section>
   );
 }

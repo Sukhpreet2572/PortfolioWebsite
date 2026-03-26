@@ -33,7 +33,7 @@ export const extracurriculars: Extracurricular[] = [
   },
   {
     id: "gfg-potd-badge",
-    title: "GFG Bag",
+    title: "GFG Streak",
     description: "Received the GeeksforGeeks bag by solving the Daily Problem of the Day for 180 consecutive days.",
     image: "/extracurricular/gfg.png",
   },

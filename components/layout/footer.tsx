@@ -18,7 +18,7 @@ export function Footer() {
         transition={{ duration: 0.5 }}
         className="container mx-auto px-4 md:px-6"
       >
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {/* About Section */}
           <div className="space-y-4">
             <h3 className="text-lg font-bold">Sukhpreet Kaur</h3>
@@ -30,7 +30,7 @@ export function Footer() {
           {/* Quick Links */}
           <div className="space-y-4">
             <h3 className="text-lg font-bold">Quick Links</h3>
-            <ul className="space-y-2">
+            <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <li>
                 <Link
                   href="/#about"
@@ -99,25 +99,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Keyboard Shortcuts */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold">Keyboard Shortcuts</h3>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <div className="flex gap-1">
-                  <kbd className="rounded border bg-muted px-2 py-1 font-mono text-[10px]">⌘</kbd>
-                  <kbd className="rounded border bg-muted px-2 py-1 font-mono text-[10px]">K</kbd>
-                </div>
-                <span>Search</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <div className="flex gap-1">
-                  <kbd className="rounded border bg-muted px-2 py-1 font-mono text-[10px]">T</kbd>
-                </div>
-                <span>Toggle theme</span>
-              </div>
-            </div>
-          </div>
         </div>
 
         <motion.div

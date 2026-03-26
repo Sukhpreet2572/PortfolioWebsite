@@ -33,7 +33,7 @@ export const projects: Project[] = [
   },
   {
     id: "movieland",
-    title: "MovieLand",
+    title: "MovieLand WebApp",
     duration: "Mar'25 - Apr'25",
     description:
       "A movie discovery web application that allows users to search for films and explore details such as ratings, posters, and release information using a real-time movie API.",

@@ -58,10 +58,10 @@ const mobileMenuVariants: Variants = {
 };
 
 const isScrolledBgClass =
-  "bg-background/40 dark:bg-background/30 backdrop-blur-md border-[0.5px] border-white/20 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(255,255,255,0.03)]";
+  "bg-background/65 dark:bg-background/55 backdrop-blur-xl border border-white/20 dark:border-white/12 shadow-[0_10px_34px_rgba(0,0,0,0.2)] dark:shadow-[0_10px_34px_rgba(0,0,0,0.35)]";
 
 const notScrolledBgClass =
-  "bg-background/20 backdrop-blur-sm border-[0.5px] border-white/10 dark:border-white/5";
+  "bg-background/42 backdrop-blur-lg border border-white/15 dark:border-white/10";
 
 // ─── Mobile dropdown menu ────────────────────────────────────────────────────
 
@@ -309,7 +309,7 @@ export function Navbar() {
             animate="visible"
             exit="exit"
             className={cn(
-              "fixed top-4 left-1/2 z-50 w-[95%] max-w-6xl -translate-x-1/2 rounded-xl px-4 py-3 transition-all duration-300",
+              "fixed top-3 left-1/2 z-50 w-[95%] max-w-6xl -translate-x-1/2 rounded-xl px-4 py-3 transition-all duration-300",
               isScrolled ? isScrolledBgClass : notScrolledBgClass
             )}
           >
@@ -344,21 +344,28 @@ export function Navbar() {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                       >
-                        <Link
-                          href={item.href}
-                          onClick={(event) => {
-                            event.preventDefault();
-                            handleNavClick(item);
-                          }}
-                          className={cn(
-                            "variable-font rounded-md px-4 py-2 text-sm font-medium transition-all hover:bg-muted/50 hover:text-primary",
-                            pathname === "/" && item.sectionId && activeSection === item.sectionId
-                              ? "font-variation-settings: 'wght' 600 bg-muted/60 text-primary"
-                              : "text-muted-foreground"
-                          )}
-                        >
-                          {item.title}
-                        </Link>
+                        {(() => {
+                          const isActive = item.sectionId
+                            ? pathname === "/" && activeSection === item.sectionId
+                            : pathname === item.href;
+
+                          return (
+                            <Link
+                              href={item.href}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                handleNavClick(item);
+                              }}
+                              className={cn(
+                                "variable-font relative rounded-md px-4 py-2 text-sm font-medium text-muted-foreground transition-all duration-300 hover:text-primary",
+                                "after:absolute after:bottom-1 after:left-1/2 after:h-px after:w-0 after:-translate-x-1/2 after:bg-primary after:transition-all after:duration-300 hover:after:w-3/4",
+                                isActive && "bg-muted/60 text-primary"
+                              )}
+                            >
+                              {item.title}
+                            </Link>
+                          );
+                        })()}
                       </motion.div>
                     ))}
                   </nav>

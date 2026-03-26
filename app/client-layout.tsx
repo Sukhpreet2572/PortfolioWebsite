@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ScrollToTop } from "@/components/shared/scroll-to-top";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { SmoothScrollProvider } from "@/components/shared/smooth-scroll-provider";
+import { Footer } from "@/components/layout/footer";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { FloatingSocials } from "@/components/shared/floating-socials";
@@ -58,6 +59,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
             <div className="relative flex min-h-screen flex-col">
               <Navbar />
               <main className="flex-1 pt-16">{children}</main>
+              <Footer />
             </div>
             <FloatingSocials />
             <ScrollToTop />

@@ -15,7 +15,7 @@ export function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-[2.6rem]">
+            <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-[3.2rem]">
               Get In Touch
             </h2>
             <p className="mx-auto mt-2 max-w-175 text-muted-foreground md:text-lg">
@@ -24,7 +24,7 @@ export function ContactSection() {
           </motion.div>
         </div>
 
-        <div className="mx-auto grid max-w-2xl gap-4 md:grid-cols-1">
+        <div className="mx-auto max-w-3xl">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
